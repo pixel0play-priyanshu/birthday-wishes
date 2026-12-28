@@ -41,10 +41,10 @@
   </header>
 
   <main class="stage">
-    <div class="scene-counter" aria-live="polite" aria-label="Slide 1 of 6">
+    <div class="scene-counter" aria-live="polite" aria-label="Slide 1 of 7">
       <span class="counter-current" id="currentNo">01</span>
       <span class="counter-divider"></span>
-      <span class="counter-total">06</span>
+      <span class="counter-total">07</span>
       <span class="counter-label">Scenes</span>
     </div>
 
@@ -149,6 +149,31 @@
       </div>
     </section>
 
+    <section class="slide wish-slide" data-scene="wish" data-theme="newyear" aria-label="Make a birthday wish">
+      <div class="hero-stage-spacer" aria-hidden="true">
+        <div class="scene-art art-candles">
+          <span class="candle-glow"></span>
+          <span class="candle wish-candle wish-candle-one"><i></i></span>
+          <span class="candle wish-candle wish-candle-two"><i></i></span>
+          <span class="candle wish-candle wish-candle-three"><i></i></span>
+          <span class="wish-star wish-star-one">✧</span><span class="wish-star wish-star-two">✦</span>
+          <span class="wish-star wish-star-three">✧</span><span class="wish-star wish-star-four">✦</span>
+        </div>
+      </div>
+      <div class="slide-copy">
+        <p class="eyebrow">BEFORE THE CANDLES GO OUT</p>
+        <h2>Make a wish<span class="accent-dot">.</span></h2>
+        <p class="message">Close your eyes for a second. Think of the one thing your heart quietly hopes this year brings you — then whisper it here.</p>
+        <form id="wishForm" class="wish-box">
+          <label class="sr-only" for="wishText">Your birthday wish</label>
+          <textarea id="wishText" rows="3" maxlength="500" placeholder="Dear God, I wish…"></textarea>
+          <p class="wish-privacy">your wish is never saved, only god hears it… ✦</p>
+          <button class="primary-btn" id="wishBtn" type="submit">Send my wish to the stars <span>✦</span></button>
+        </form>
+        <p class="wish-note" id="wishNote" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section class="slide" data-scene="finale" data-theme="newyear" aria-label="Final wishes">
       <div class="hero-stage-spacer" aria-hidden="true">
         <div class="scene-art art-wish">
@@ -177,10 +202,10 @@
     </nav>
   </main>
 
+  <div class="made-by" aria-label="Made by Priyanshu">made by Priyanshu</div>
   <footer><span>Made with love, for your birthday</span><i aria-hidden="true"></i><span class="sender-name">Priyanshu</span></footer>
   <audio id="bgMusic" src="Birthday.mp3" preload="auto" autoplay loop></audio>
 
   <script src="script.js"></script>
-  <div class="made-by-priyanshu" aria-label="Made by Priyanshu">made by Priyanshu</div>
 </body>
 </html>

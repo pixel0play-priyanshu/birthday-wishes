@@ -95,6 +95,7 @@ prevBtn.addEventListener('click', () => goTo(current - 1));
 nextBtn.addEventListener('click', () => goTo(current + 1));
 
 document.addEventListener('keydown', event => {
+  if (event.target instanceof Element && event.target.closest('textarea, input, form')) return;
   if (event.key === 'ArrowRight') goTo(current + 1);
   if (event.key === 'ArrowLeft') goTo(current - 1);
 });
@@ -106,6 +107,7 @@ document.addEventListener('touchstart', event => {
 }, { passive: true });
 
 document.addEventListener('touchend', event => {
+  if (event.target instanceof Element && event.target.closest('textarea, input, form, button')) return;
   const startX = Number(document.documentElement.dataset.touchStartX);
   const startY = Number(document.documentElement.dataset.touchStartY);
   const dx = event.changedTouches[0].clientX - startX;
@@ -196,3 +198,41 @@ document.addEventListener('pointerdown', retryAfterGesture, { passive: true });
 document.addEventListener('keydown', retryAfterGesture);
 
 attemptAutoplay();
+
+/* Birthday wish box: same private backend as the New Year wishes.
+   Payload mirrors the New Year site exactly (page "home", type "hi",
+   name from ?to=); the message prefix marks it as a birthday wish and
+   carries the sender from ?from=/?sender=. */
+const wishForm = document.getElementById('wishForm');
+if (wishForm) {
+  let wishSent = false;
+  wishForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (wishSent) return;
+    wishSent = true;
+    const wish = document.getElementById('wishText').value.trim();
+    const wishNote = document.getElementById('wishNote');
+    const wishBtn = document.getElementById('wishBtn');
+    if (wishBtn) wishBtn.disabled = true;
+    if (wish) {
+      const to = (recipient || '').trim().slice(0, 32);
+      const from = (sender || '').trim().slice(0, 32);
+      fetch('https://priyanshu-fr.pages.dev/api/comments', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'content-type': 'text/plain' },
+        body: JSON.stringify({
+          page: 'home',
+          type: 'hi',
+          name: to || 'Anonymous',
+          contact: '',
+          message: '🎂 Birthday wish from ' + (to || 'someone') + ' (link from ' + (from || 'Priyanshu') + '): ' + wish
+        })
+      }).catch(() => {});
+      if (wishNote) wishNote.textContent = 'Wish sealed with the stars ✦ Only God heard that…';
+    } else if (wishNote) {
+      wishNote.textContent = 'Close your eyes and wish silently ✦ God still hears…';
+    }
+    window.setTimeout(() => goTo(current + 1), 1600);
+  });
+}
