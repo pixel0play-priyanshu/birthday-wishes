@@ -1825,7 +1825,11 @@ body.leaving .stage {
   }
 }
 
-/* ===== Birthday wish scene (seamless wish box, same glass/rose/gold language) ===== */
+/* ===== Birthday wish scene v2 — rebuilt to the New Year wish page standard =====
+   New Year reference: no card at all; copy floats on the background in one
+   centred column (small art -> eyebrow -> title -> short message -> glass
+   textarea -> italic privacy line -> gold pill), tight 7-12px rhythm,
+   button always above the fold. Same structure here, birthday rose/gold. */
 .made-by {
   position: fixed;
   left: 50%;
@@ -1838,89 +1842,187 @@ body.leaving .stage {
   white-space: nowrap;
 }
 
+/* Warm the closing-chapter blue back toward birthday rose for this scene */
+body[data-scene="wish"] .bg-newyear { opacity: 0.45; }
+body[data-scene="wish"] .aurora-one { background: radial-gradient(circle, rgba(226, 134, 174, 0.24), transparent 70%); }
+body[data-scene="wish"] .aurora-two { background: radial-gradient(circle, rgba(230, 195, 135, 0.2), transparent 70%); }
+
+.wish-slide {
+  width: min(620px, calc(100vw - 36px));
+}
+
+/* --- Art: small, centred, one focal glow (cf. New Year wish-orb + rings) --- */
 .wish-slide .hero-stage-spacer {
-  height: clamp(120px, 19vh, 180px);
-  margin-bottom: 0;
+  height: clamp(118px, 20svh, 168px);
+  margin-bottom: 2px;
 }
 
 .art-candles {
-  width: min(300px, 72vw);
+  width: min(300px, 76vw);
   height: 100%;
 }
 
 .candle-glow {
   position: absolute;
   left: 50%;
-  top: 42%;
-  width: 220px;
-  height: 120px;
+  top: 46%;
+  width: 240px;
+  height: 150px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 201, 92, 0.28), rgba(240, 171, 195, 0.08) 55%, transparent 72%);
-  filter: blur(6px);
+  background: radial-gradient(ellipse at center, rgba(255, 201, 92, 0.32), rgba(240, 171, 195, 0.1) 52%, transparent 72%);
+  filter: blur(8px);
   transform: translate(-50%, -50%);
 }
 
-.wish-candle { top: auto; bottom: 18px; width: 14px; height: 62px; border-radius: 6px; }
-.wish-candle-one { left: 24%; height: 52px; }
-.wish-candle-two { left: 50%; top: auto; height: 74px; transform: translateX(-50%); }
-.wish-candle-three { right: 24%; left: auto; height: 52px; }
-.wish-candle i { width: 17px; height: 25px; top: -22px; }
-.art-candles .wish-star-one { top: 6px; left: 34px; }
-.art-candles .wish-star-two { top: 22px; right: 30px; }
-.art-candles .wish-star-three { bottom: 30px; left: 18px; }
-.art-candles .wish-star-four { bottom: 44px; right: 20px; }
+.wish-ring {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.wish-ring-one {
+  width: 218px; height: 74px;
+  border: 1px solid rgba(240, 209, 154, 0.34);
+  transform: translate(-50%, -50%) rotate(-11deg);
+}
+.wish-ring-two {
+  width: 252px; height: 92px;
+  border: 1px solid rgba(240, 171, 195, 0.2);
+  transform: translate(-50%, -50%) rotate(14deg);
+}
 
+.candle-plate {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 176px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, rgba(246, 223, 168, 0.5), rgba(169, 122, 77, 0.28) 58%, transparent 74%);
+  filter: blur(1px);
+  transform: translateX(-50%);
+}
+
+.wish-candle {
+  top: auto;
+  bottom: 22px;
+  width: 13px;
+  height: 54px;
+  border-radius: 7px 7px 4px 4px;
+  background: repeating-linear-gradient(135deg, #fff6e3 0 6px, #e58aa5 6px 12px);
+  box-shadow: inset -3px 0 5px rgba(120, 40, 70, 0.28), inset 2px 0 3px rgba(255, 255, 255, 0.55), 0 8px 14px rgba(4, 12, 10, 0.3);
+}
+.wish-candle-one { left: 31%; }
+.wish-candle-two {
+  left: 50%;
+  height: 74px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(135deg, #fff8e9 0 6px, #e9bd73 6px 12px);
+}
+.wish-candle-three { right: 31%; left: auto; }
+.wish-candle i { width: 15px; height: 23px; top: -21px; }
+
+.art-candles .wish-star-one { top: 10px; left: 44px; }
+.art-candles .wish-star-two { top: 26px; right: 38px; }
+.art-candles .wish-star-three { bottom: 38px; left: 26px; }
+.art-candles .wish-star-four { bottom: 52px; right: 28px; }
+
+/* --- Copy: NO card. One centred column floating on the background --- */
 .wish-slide .slide-copy {
-  padding: 24px clamp(20px, 5vw, 44px) 26px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wish-slide .slide-copy::before { content: none; }
+
+.wish-slide .eyebrow {
+  margin: 0 0 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+}
+
+.wish-slide h2 {
+  font-size: clamp(40px, 6vw, 58px);
+  line-height: 1.05;
 }
 
 .wish-slide .message {
-  margin: 13px auto 16px;
+  margin: 12px auto 18px;
+  max-width: 42ch;
+  font-size: clamp(13.5px, 1.6vw, 15.5px);
+  line-height: 1.6;
+  color: rgba(246, 232, 234, 0.84);
+  text-wrap: balance;
 }
 
+/* --- Wish box: the only glass surface on the page, seamless --- */
 .wish-box {
   display: grid;
   justify-items: center;
-  gap: 10px;
+  gap: 9px;
   width: min(440px, 100%);
 }
 
 .wish-box textarea {
   width: 100%;
-  height: clamp(70px, 12svh, 96px);
+  height: 72px;
   min-height: 64px;
   resize: none;
-  font: 400 14px/1.6 'DM Sans', sans-serif;
+  font: 400 14.5px/1.55 'DM Sans', sans-serif;
   color: var(--ink);
-  background: rgba(255, 245, 250, 0.06);
-  border: 1px solid rgba(240, 209, 154, 0.38);
-  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 245, 250, 0.085), rgba(255, 245, 250, 0.04));
+  border: 1px solid rgba(240, 209, 154, 0.36);
+  border-radius: 18px;
   padding: 14px 17px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 14px 34px rgba(0, 0, 0, 0.18);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 
 .wish-box textarea::placeholder {
-  color: rgba(246, 232, 234, 0.45);
+  color: rgba(246, 232, 234, 0.48);
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
+  font-size: 15px;
 }
 
 .wish-box textarea:focus {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-  border-color: rgba(240, 209, 154, 0.65);
+  outline: none;
+  border-color: rgba(240, 209, 154, 0.72);
+  background: linear-gradient(160deg, rgba(255, 245, 250, 0.11), rgba(255, 245, 250, 0.055));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 3px rgba(240, 209, 154, 0.16), 0 14px 34px rgba(0, 0, 0, 0.18);
 }
 
 .wish-privacy {
   margin: 0;
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
-  font-size: 13px;
-  color: rgba(240, 209, 154, 0.78);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: rgba(240, 209, 154, 0.82);
   text-align: center;
 }
+
+.wish-slide #wishBtn {
+  margin-top: 3px;
+  min-height: 50px;
+  padding: 13px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 16px 38px rgba(223, 158, 177, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.wish-slide #wishBtn:disabled { opacity: 0.75; cursor: default; }
 
 .wish-note {
   min-height: 1.4em;
@@ -1930,29 +2032,83 @@ body.leaving .stage {
   font-size: 14px;
   color: var(--gold);
 }
+.wish-note:empty { display: none; margin: 0; min-height: 0; }
 
-.wish-note:empty { min-height: 0; margin: 0; }
-
+/* --- Phones: whole column + button above the fold at 360x640 --- */
 @media (max-width: 640px) {
-  .wish-slide .hero-stage-spacer { height: clamp(104px, 17svh, 140px); }
-  .wish-slide .slide-copy { padding: 20px 18px 22px; }
-  .wish-slide h2 { font-size: clamp(36px, 10vw, 48px); }
-  .wish-slide .message { margin: 10px auto 13px; font-size: 13px; line-height: 1.6; }
+  .wish-slide { width: calc(100vw - 32px); }
+  .wish-slide .hero-stage-spacer { height: clamp(98px, 16.5svh, 126px); }
+  .wish-ring-one { width: 188px; height: 64px; }
+  .wish-ring-two { width: 218px; height: 80px; }
+  .wish-candle { height: 46px; bottom: 18px; }
+  .wish-candle-two { height: 62px; }
+  .candle-plate { bottom: 11px; width: 150px; }
+  .wish-slide .eyebrow { font-size: 8.5px; letter-spacing: 0.27em; margin-bottom: 8px; }
+  .wish-slide h2 { font-size: clamp(36px, 10vw, 44px); }
+  .wish-slide .message { margin: 10px auto 14px; max-width: 36ch; font-size: 13px; line-height: 1.55; }
   .wish-box { gap: 8px; }
-  .wish-box textarea { height: 64px; min-height: 60px; padding: 12px 15px; font-size: 14px; }
+  .wish-box textarea { height: 62px; min-height: 58px; padding: 12px 15px; font-size: 14px; border-radius: 16px; }
   .wish-privacy { font-size: 12px; }
+  .wish-slide #wishBtn { min-height: 48px; min-width: min(264px, 100%); padding: 12px 24px; font-size: 14.5px; }
   .wish-note { font-size: 13px; }
 }
 
-@media (max-height: 620px) {
-  .wish-slide .hero-stage-spacer { height: 88px; }
-  .wish-candle { height: 42px; bottom: 10px; }
-  .wish-candle-two { height: 56px; }
-  .wish-slide .message { display: none; }
+/* --- Short viewports (browser chrome): compress, never clip the button --- */
+@media (max-height: 620px) and (min-width: 641px) {
+  .wish-slide .hero-stage-spacer { height: 104px; }
+  .wish-slide .message { margin: 9px auto 13px; }
+  .wish-box textarea { height: 58px; min-height: 54px; }
+}
+@media (max-height: 620px) and (max-width: 640px) {
+  .wish-slide .hero-stage-spacer { height: 80px; }
+  .wish-candle { height: 36px; bottom: 14px; }
+  .wish-candle-two { height: 50px; }
+  .wish-candle i { width: 12px; height: 18px; top: -16px; }
+  .candle-plate { bottom: 8px; }
+  .wish-slide h2 { font-size: 33px; }
+  .wish-slide .message { margin: 8px auto 11px; font-size: 12.5px; line-height: 1.45; }
+  .wish-box textarea { height: 52px; min-height: 50px; }
+  .wish-slide #wishBtn { min-height: 45px; padding: 11px 22px; }
+  .made-by { display: none; }
+}
+
+/* --- Landscape phones: art left, copy right (cf. New Year short-screen row) --- */
+@media (max-height: 480px) and (min-width: 641px) {
+  .wish-slide {
+    flex-direction: row;
+    width: min(880px, calc(100vw - 48px));
+    gap: 4vw;
+  }
+  .wish-slide .hero-stage-spacer { height: min(240px, 62svh); width: 260px; flex: none; }
+  .wish-slide .slide-copy { flex: 1 1 auto; }
+  .wish-slide h2 { font-size: clamp(32px, 5vw, 44px); }
+  .wish-slide .message { margin: 9px auto 12px; font-size: 13px; }
   .wish-box textarea { height: 54px; min-height: 52px; }
   .made-by { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wish-candle i { animation: none !important; }
+}
+
+/* Wish v2 polish: warm centre glow, softer rings, landscape clearance */
+.wish-slide::before {
+  content: '';
+  position: absolute;
+  inset: -18% -30%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 38% at 50% 30%, rgba(240, 171, 195, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 46% at 50% 62%, rgba(230, 195, 135, 0.09), transparent 72%);
+}
+.wish-ring-one { border-color: rgba(240, 209, 154, 0.26); }
+.wish-ring-two { border-color: rgba(240, 171, 195, 0.15); }
+.candle-plate { width: 150px; opacity: 0.8; }
+.wish-slide #wishBtn { letter-spacing: 0.01em; }
+@media (max-height: 480px) and (min-width: 641px) {
+  .wish-slide { margin-top: 26px; }
+  .wish-slide .hero-stage-spacer { height: min(210px, 56svh); }
+  .wish-slide .eyebrow { font-size: 8.5px; margin-bottom: 7px; }
+  body[data-scene="wish"] .scene-counter { top: auto; bottom: 84px; transform: none; }
 }
